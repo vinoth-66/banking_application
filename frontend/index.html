@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Banking Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to Student Bank</h1>
+        <p>Simple and secure banking simulator</p>
+    </header>
+
+    <main>
+        <!-- Account Creation Section -->
+        <section class="card">
+            <h2>1. Open New Account</h2>
+            <form id="createAccountForm">
+                <input type="text" id="custName" placeholder="Enter Full Name" required>
+                <input type="email" id="custEmail" placeholder="Enter Email Address" required>
+                <input type="number" id="initBalance" placeholder="Initial Balance" min="0" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <p id="createMsg" class="message"></p>
+        </section>
+
+        <!-- View Account Status Section -->
+        <section class="card">
+            <h2>2. Check Account Status</h2>
+            <form id="checkAccountForm">
+                <input type="text" id="searchAccNo" placeholder="Account Number" required>
+                <button type="submit">Get Details</button>
+            </form>
+            <div id="accountDetails" class="details-box" style="display: none;">
+                <p><strong>Name:</strong> <span id="detailName"></span></p>
+                <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+                <p><strong>Balance:</strong> $<span id="detailBalance"></span></p>
+            </div>
+            <p id="checkMsg" class="message"></p>
+        </section>
+
+        <!-- Transaction Section -->
+        <section class="card">
+            <h2>3. Perform Transaction</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('depositTab', event)">Deposit</button>
+                <button class="tab-btn" onclick="switchTab('withdrawTab', event)">Withdraw</button>
+                <button class="tab-btn" onclick="switchTab('transferTab', event)">Transfer</button>
+            </div>
+
+            <!-- Deposit Tab -->
+            <form id="depositTab" class="tab-content active">
+                <input type="text" id="depAccNo" placeholder="Account Number" required>
+                <input type="number" id="depAmount" placeholder="Amount to Deposit" min="1" required>
+                <button type="submit">Deposit Money</button>
+            </form>
+
+            <!-- Withdraw Tab -->
+            <form id="withdrawTab" class="tab-content" style="display:none;">
+                <input type="text" id="withAccNo" placeholder="Account Number" required>
+                <input type="number" id="withAmount" placeholder="Amount to Withdraw" min="1" required>
+                <button type="submit">Withdraw Money</button>
+            </form>
+
+            <!-- Transfer Tab -->
+            <form id="transferTab" class="tab-content" style="display:none;">
+                <input type="text" id="transFrom" placeholder="From Account Number" required>
+                <input type="text" id="transTo" placeholder="To Account Number" required>
+                <input type="number" id="transAmount" placeholder="Amount to Transfer" min="1" required>
+                <button type="submit">Transfer Money</button>
+            </form>
+            
+            <p id="txMsg" class="message"></p>
+        </section>
+
+        <!-- List All Accounts -->
+        <section class="card full-width">
+            <h2>4. View All Accounts Directory</h2>
+            <button id="loadAccountsBtn">Refresh All Accounts</button>
+            <div id="allAccountsList">
+                <table id="accountsTable">
+                    <thead>
+                        <tr>
+                            <th>Account No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Current Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Simple Chatbot -->
+        <section class="card full-width">
+            <h2>Banking Assistant</h2>
+            <div class="chat-container">
+                <div id="chatLog" class="chat-log">
+                    <p class="bot-message">Hello! I am your banking assistant. How can I help you?</p>
+                </div>
+                <form id="chatForm" class="chat-input-area">
+                    <input type="text" id="chatMessage" placeholder="Ask something..." required>
+                    <button type="submit">Send</button>
+                </form>
+                <button id="resetChatBtn" class="small-btn">Reset Conversation</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Simple Banking App Project &copy; 2026. Made by Vinoth.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
